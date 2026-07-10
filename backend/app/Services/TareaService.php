@@ -82,6 +82,7 @@ class TareaService
             }
 
             $this->tareaRepository->syncEtiquetas($updatedTarea, $etiquetaIds);
+            $updatedTarea->load('etiquetas');
         }
 
         return $updatedTarea;
