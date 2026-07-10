@@ -1,13 +1,24 @@
 <template>
   <div class="max-w-6xl mx-auto px-4 py-8">
     <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-bold text-gray-900">Gestión de Tareas</h1>
-      <button
-        @click="openCreateModal"
-        class="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700"
-      >
-        + Nueva Tarea
-      </button>
+      <div class="flex items-center gap-4">
+        <h1 class="text-2xl font-bold text-gray-900">Gestión de Tareas</h1>
+        <span v-if="authStore.user" class="text-sm text-gray-500">{{ authStore.user.email }}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          @click="handleLogout"
+          class="px-3 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
+        >
+          Cerrar sesión
+        </button>
+        <button
+          @click="openCreateModal"
+          class="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700"
+        >
+          + Nueva Tarea
+        </button>
+      </div>
     </div>
 
     <FiltersBar @apply="handleApplyFilters" @reset="handleResetFilters" />
@@ -72,6 +83,7 @@ import TareaList from '@/components/tareas/TareaList.vue';
 import TareaForm from '@/components/tareas/TareaForm.vue';
 import { useTareas } from '@/composables/useTareas';
 import { catalogosAPI } from '@/api/catalogos';
+import { useAuthStore } from '@/stores/auth';
 
 const {
   tareas,
@@ -90,6 +102,7 @@ const showDeleteConfirm = ref(false);
 const editingTarea = ref(null);
 const deleteTargetId = ref(null);
 
+const authStore = useAuthStore();
 const prioridades = ref([]);
 const etiquetas = ref([]);
 
@@ -151,6 +164,11 @@ async function confirmDelete() {
 
 function handleChangeStatus(id, estado) {
   changeStatus(id, estado);
+}
+
+async function handleLogout() {
+  await authStore.logout();
+  window.location.href = '/login';
 }
 
 function handleApplyFilters(filters) {

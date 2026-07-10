@@ -5,7 +5,9 @@ namespace Tests\Feature;
 use App\Models\Etiqueta;
 use App\Models\Prioridad;
 use App\Models\Tarea;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class TareaApiTest extends TestCase
@@ -22,6 +24,9 @@ class TareaApiTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        $user = User::factory()->create();
+        $this->actingAs($user);
 
         $this->bajaId = Prioridad::create(['prioridad' => 'BAJA'])->id;
         $this->mediaId = Prioridad::create(['prioridad' => 'MEDIA'])->id;

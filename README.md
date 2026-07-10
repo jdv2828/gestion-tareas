@@ -30,6 +30,12 @@ Todo se configura automáticamente: dependencias, .env, key, migraciones y datos
 
 Después abrí el frontend en [http://localhost:5173](http://localhost:5173).
 
+### Usuario de prueba
+
+| Email | Contraseña |
+|-------|-----------|
+| `admin@test.com` | `password` |
+
 El backend expone la API en [http://localhost](http://localhost) (puerto 80).
 
 ### Tests (opcional, ya se ejecutan automáticamente al levantar)

@@ -8,7 +8,7 @@ class StoreTareaRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // Sin autenticación por ahora
+        return auth()->check();
     }
 
     public function rules(): array
